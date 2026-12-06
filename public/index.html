@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tin Nhanh Chính Thống</title>
+<meta name="description" content="Tổng hợp tin tức trong và ngoài nước từ các cơ quan báo chí được cấp phép và hãng tin quốc tế, cập nhật theo thời gian thực.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b3121f">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tin Nhanh">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#list">Bỏ qua đến danh sách tin</a>
+
+<header class="topbar">
+  <div class="topbar__row">
+    <button class="icon-btn only-narrow" id="btnFilters" type="button" aria-label="Mở bộ lọc" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+    </button>
+    <a class="brand" href="/" aria-label="Tin Nhanh Chính Thống - trang chủ">
+      <span class="brand__mark" aria-hidden="true">TN</span>
+      <span class="brand__text">
+        <strong>Tin Nhanh Chính Thống</strong>
+        <small>Chỉ từ cơ quan báo chí được cấp phép &amp; hãng tin quốc tế</small>
+      </span>
+    </a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Tìm tin, không cần gõ dấu…" autocomplete="off" spellcheck="false" aria-label="Tìm kiếm tin">
+      <kbd class="search__kbd" aria-hidden="true">/</kbd>
+    </label>
+    <div class="live" id="live" role="status" aria-live="polite">
+      <span class="live__dot" aria-hidden="true"></span>
+      <span class="live__text" id="liveText">Đang kết nối…</span>
+    </div>
+    <button class="icon-btn" id="btnNotify" type="button" aria-pressed="false" title="Bật thông báo khi có tin nóng">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <span class="sr-only">Thông báo tin nóng</span>
+    </button>
+    <button class="icon-btn" id="btnTheme" type="button" title="Đổi giao diện sáng / tối">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span class="sr-only">Đổi giao diện</span>
+    </button>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Chuyên mục">
+    <button type="button" data-tab="hot">Tin nóng <span class="tabs__count" id="cnt-hot"></span></button>
+    <button type="button" data-tab="latest">Mới nhất <span class="tabs__count" id="cnt-latest"></span></button>
+    <button type="button" data-tab="vn">Trong nước</button>
+    <button type="button" data-tab="intl">Quốc tế</button>
+    <button type="button" data-tab="sources">Nguồn &amp; kiểm duyệt</button>
+  </nav>
+</header>
+
+<div class="breaking" id="breaking" hidden>
+  <div class="breaking__inner">
+    <span class="breaking__label">Nóng</span>
+    <a class="breaking__link" id="breakingLink"></a>
+    <span class="breaking__meta" id="breakingMeta"></span>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Bộ lọc">
+    <div class="sidebar__head only-narrow">
+      <strong>Bộ lọc</strong>
+      <button class="icon-btn" id="btnCloseFilters" type="button" aria-label="Đóng bộ lọc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <section class="panel">
+      <h2 class="panel__title">Ngôn ngữ</h2>
+      <div class="seg" id="langSeg" role="radiogroup" aria-label="Ngôn ngữ">
+        <button type="button" role="radio" data-lang="all">Tất cả</button>
+        <button type="button" role="radio" data-lang="vi">Tiếng Việt</button>
+        <button type="button" role="radio" data-lang="en">English</button>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="onlyVerified">
+        <span class="switch__track" aria-hidden="true"></span>
+        <span>Chỉ tin đã xác thực chéo<small>Từ 2 nguồn độc lập trở lên</small></span>
+      </label>
+    </section>
+    <section class="panel">
+      <div class="panel__row">
+        <h2 class="panel__title">Nguồn trong nước</h2>
+        <button type="button" class="link-btn" data-toggle-group="vn">Bật/tắt</button>
+      </div>
+      <ul class="src-list" id="srcVn"></ul>
+    </section>
+    <section class="panel">
+      <div class="panel__row">
+        <h2 class="panel__title">Nguồn quốc tế</h2>
+        <button type="button" class="link-btn" data-toggle-group="intl">Bật/tắt</button>
+      </div>
+      <ul class="src-list" id="srcIntl"></ul>
+    </section>
+  </aside>
+  <div class="scrim only-narrow" id="scrim" hidden></div>
+
+  <main class="main" id="main">
+    <div class="view-head">
+      <h1 id="viewTitle">Tin nóng</h1>
+      <p id="viewDesc"></p>
+    </div>
+    <button type="button" class="newpill" id="newPill" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span id="newPillText">Có tin mới</span>
+    </button>
+    <div id="list" class="list" tabindex="-1"></div>
+    <div id="sourcesView" class="sources-view" hidden></div>
+    <div class="more" id="more" hidden><button type="button" id="btnMore">Xem thêm tin</button></div>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Tổng quan">
+    <section class="panel">
+      <h2 class="panel__title">Nhiều báo cùng đưa tin</h2>
+      <ol class="rank" id="rank"></ol>
+    </section>
+    <section class="panel">
+      <h2 class="panel__title">Tình trạng cập nhật</h2>
+      <dl class="stats" id="stats"></dl>
+    </section>
+    <section class="panel panel--note">
+      <h2 class="panel__title">Cách kiểm duyệt</h2>
+      <p>Chỉ nhận tin từ danh sách nguồn được duyệt, kiểm tra tên miền từng bài và đối chiếu chéo giữa các tòa soạn. Ứng dụng <strong>không viết hay sửa tin</strong>; bấm vào tin để đọc ngay tại đây, nội dung lấy nguyên từ trang của tòa soạn.</p>
+      <button type="button" class="link-btn" data-goto="sources">Xem chi tiết quy trình →</button>
+    </section>
+  </aside>
+</div>
+
+<footer class="footer">
+  <p>Nội dung thuộc bản quyền của các cơ quan báo chí gốc. Khi bạn mở một tin, ứng dụng tải bài trực tiếp từ trang của tòa soạn, ghi rõ nguồn và kèm liên kết tới bài gốc.</p>
+</footer>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rdTitle" hidden>
+  <div class="reader__bar">
+    <button class="icon-btn" id="rdBack" type="button" title="Quay lại danh sách tin (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      <span class="sr-only">Quay lại danh sách tin</span>
+    </button>
+    <div class="reader__where" id="rdWhere"></div>
+    <div class="reader__tools">
+      <button class="icon-btn" id="rdFont" type="button" title="Đổi cỡ chữ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 8 6l5 12M4.8 14h6.4M14 18l3.5-8 3.5 8M15.1 15.5h4.8"/></svg>
+        <span class="sr-only">Đổi cỡ chữ</span>
+      </button>
+      <a class="icon-btn" id="rdTranslate" title="Dịch bài sang tiếng Việt (Google Dịch)" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        <span class="sr-only">Dịch sang tiếng Việt</span>
+      </a>
+      <button class="icon-btn" id="rdShare" type="button" title="Chia sẻ liên kết bài báo gốc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+        <span class="sr-only">Chia sẻ bài báo</span>
+      </button>
+      <a class="icon-btn" id="rdOrig" title="Mở bài gốc trên trang của tòa soạn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        <span class="sr-only">Mở bài gốc</span>
+      </a>
+    </div>
+    <div class="reader__progress" id="rdProgress"></div>
+  </div>
+  <div class="reader__scroll" id="rdScroll" tabindex="-1">
+    <article class="reader__doc" id="rdDoc"></article>
+  </div>
+</div>
+</body>
+</html>

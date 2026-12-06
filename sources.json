@@ -1,0 +1,253 @@
+{
+  "_ghi_chu": [
+    "DANH SÁCH TRẮNG NGUỒN TIN. Ứng dụng CHỈ lấy tin từ các nguồn dưới đây.",
+    "Chỉ thêm cơ quan báo chí được cấp phép tại Việt Nam hoặc cơ quan báo chí/hãng tin quốc tế lớn.",
+    "domains: tên miền chính thức của tòa soạn. Bài có liên kết ngoài các tên miền này sẽ bị loại.",
+    "section: latest = tin mới nhất tổng hợp (quét nhanh nhất), domestic = trong nước, world = quốc tế.",
+    "every: số giây giữa hai lần quét (không bắt buộc). Đặt 'enabled': false để tạm tắt một nguồn."
+  ],
+  "intervals": { "latest": 45, "domestic": 90, "world": 75 },
+  "sources": [
+    {
+      "id": "vnexpress", "name": "VnExpress", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo điện tử được cấp phép", "homepage": "https://vnexpress.net", "color": "#9f224e",
+      "domains": ["vnexpress.net"],
+      "feeds": [
+        { "url": "https://vnexpress.net/rss/tin-moi-nhat.rss", "section": "latest" },
+        { "url": "https://vnexpress.net/rss/thoi-su.rss", "section": "domestic" },
+        { "url": "https://vnexpress.net/rss/the-gioi.rss", "section": "world" }
+      ]
+    },
+    {
+      "id": "tuoitre", "name": "Tuổi Trẻ", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo được cấp phép", "homepage": "https://tuoitre.vn", "color": "#d71920",
+      "domains": ["tuoitre.vn"],
+      "feeds": [
+        { "url": "https://tuoitre.vn/rss/tin-moi-nhat.rss", "section": "latest" },
+        { "url": "https://tuoitre.vn/rss/thoi-su.rss", "section": "domestic" },
+        { "url": "https://tuoitre.vn/rss/the-gioi.rss", "section": "world" }
+      ]
+    },
+    {
+      "id": "thanhnien", "name": "Thanh Niên", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo được cấp phép", "homepage": "https://thanhnien.vn", "color": "#1f5fa8",
+      "domains": ["thanhnien.vn"],
+      "feeds": [
+        { "url": "https://thanhnien.vn/rss/home.rss", "section": "latest" },
+        { "url": "https://thanhnien.vn/rss/thoi-su.rss", "section": "domestic" },
+        { "url": "https://thanhnien.vn/rss/the-gioi.rss", "section": "world" }
+      ]
+    },
+    {
+      "id": "dantri", "name": "Dân Trí", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo điện tử được cấp phép", "homepage": "https://dantri.com.vn", "color": "#2e8b57",
+      "domains": ["dantri.com.vn"],
+      "feeds": [
+        { "url": "https://dantri.com.vn/rss/home.rss", "section": "latest" },
+        { "url": "https://dantri.com.vn/rss/the-gioi.rss", "section": "world" }
+      ]
+    },
+    {
+      "id": "vietnamplus", "name": "VietnamPlus (TTXVN)", "short": "VietnamPlus", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo điện tử của Thông tấn xã Việt Nam", "homepage": "https://www.vietnamplus.vn", "color": "#c0392b",
+      "domains": ["vietnamplus.vn"],
+      "feeds": [
+        { "url": "https://www.vietnamplus.vn/rss/home.rss", "section": "latest" }
+      ]
+    },
+    {
+      "id": "nhandan", "name": "Nhân Dân", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo được cấp phép", "homepage": "https://nhandan.vn", "color": "#b71c1c",
+      "domains": ["nhandan.vn"],
+      "feeds": [
+        { "url": "https://nhandan.vn/rss/home.rss", "section": "latest" },
+        { "url": "https://nhandan.vn/rss/the-gioi.rss", "section": "world" }
+      ]
+    },
+    {
+      "id": "baochinhphu", "name": "Báo Điện tử Chính phủ", "short": "Báo Chính phủ", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo điện tử được cấp phép", "homepage": "https://baochinhphu.vn", "color": "#8e1b1b",
+      "domains": ["baochinhphu.vn"],
+      "feeds": [
+        { "url": "https://baochinhphu.vn/home.rss", "section": "latest" }
+      ]
+    },
+    {
+      "id": "vtv", "name": "VTV News", "short": "VTV", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo điện tử của Đài Truyền hình Việt Nam", "homepage": "https://vtv.vn", "color": "#0d47a1",
+      "domains": ["vtv.vn"],
+      "feeds": [
+        { "url": "https://vtv.vn/rss/home.rss", "section": "latest" }
+      ]
+    },
+    {
+      "id": "vietnamnet", "name": "VietNamNet", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo điện tử được cấp phép", "homepage": "https://vietnamnet.vn", "color": "#e65100",
+      "domains": ["vietnamnet.vn"],
+      "feeds": [
+        { "url": "https://vietnamnet.vn/thoi-su.rss", "section": "domestic" }
+      ]
+    },
+    {
+      "id": "vtcnews", "name": "VTC News", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo điện tử được cấp phép", "homepage": "https://vtcnews.vn", "color": "#00838f",
+      "domains": ["vtcnews.vn"],
+      "feeds": [
+        { "url": "https://vtcnews.vn/rss/thoi-su.rss", "section": "domestic" }
+      ]
+    },
+    {
+      "id": "tienphong", "name": "Tiền Phong", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo được cấp phép", "homepage": "https://tienphong.vn", "color": "#ad1457",
+      "domains": ["tienphong.vn"],
+      "feeds": [
+        { "url": "https://tienphong.vn/rss/home.rss", "section": "latest" }
+      ]
+    },
+    {
+      "id": "cand", "name": "Công an Nhân dân", "short": "CAND", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo được cấp phép", "homepage": "https://cand.vn", "color": "#33691e",
+      "domains": ["cand.vn", "cand.com.vn"],
+      "feeds": [
+        { "url": "https://cand.vn/rss/home.rss", "section": "latest" }
+      ]
+    },
+    {
+      "id": "sggp", "name": "Sài Gòn Giải Phóng", "short": "SGGP", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Báo được cấp phép", "homepage": "https://www.sggp.org.vn", "color": "#c62828",
+      "domains": ["sggp.org.vn"],
+      "feeds": [
+        { "url": "https://www.sggp.org.vn/rss/home.rss", "section": "latest" }
+      ]
+    },
+    {
+      "id": "vneconomy", "name": "VnEconomy", "region": "vn", "lang": "vi", "country": "Việt Nam",
+      "kind": "Tạp chí điện tử được cấp phép", "homepage": "https://vneconomy.vn", "color": "#1565c0",
+      "domains": ["vneconomy.vn"],
+      "feeds": [
+        { "url": "https://vneconomy.vn/tin-moi.rss", "section": "latest", "every": 90 }
+      ]
+    },
+
+    {
+      "id": "bbc", "name": "BBC News", "short": "BBC", "region": "intl", "lang": "en", "country": "Anh",
+      "kind": "Đài truyền thông công cộng", "homepage": "https://www.bbc.com/news", "color": "#b80000",
+      "domains": ["bbc.co.uk", "bbc.com"],
+      "feeds": [
+        { "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "section": "world", "every": 60 }
+      ]
+    },
+    {
+      "id": "guardian", "name": "The Guardian", "short": "Guardian", "region": "intl", "lang": "en", "country": "Anh",
+      "kind": "Báo quốc tế", "homepage": "https://www.theguardian.com", "color": "#052962",
+      "domains": ["theguardian.com"],
+      "feeds": [
+        { "url": "https://www.theguardian.com/world/rss", "section": "world", "every": 60 }
+      ]
+    },
+    {
+      "id": "aljazeera", "name": "Al Jazeera", "region": "intl", "lang": "en", "country": "Qatar",
+      "kind": "Kênh tin tức quốc tế", "homepage": "https://www.aljazeera.com", "color": "#c98b00",
+      "domains": ["aljazeera.com"],
+      "feeds": [
+        { "url": "https://www.aljazeera.com/xml/rss/all.xml", "section": "world", "every": 60 }
+      ]
+    },
+    {
+      "id": "nyt", "name": "The New York Times", "short": "NYT", "region": "intl", "lang": "en", "country": "Mỹ",
+      "kind": "Báo quốc tế", "homepage": "https://www.nytimes.com", "color": "#333333",
+      "domains": ["nytimes.com"],
+      "feeds": [
+        { "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "section": "world", "every": 75 }
+      ]
+    },
+    {
+      "id": "npr", "name": "NPR", "region": "intl", "lang": "en", "country": "Mỹ",
+      "kind": "Đài phát thanh công cộng", "homepage": "https://www.npr.org", "color": "#2c4c8c",
+      "domains": ["npr.org"],
+      "feeds": [
+        { "url": "https://feeds.npr.org/1004/rss.xml", "section": "world", "every": 90 }
+      ]
+    },
+    {
+      "id": "cbs", "name": "CBS News", "short": "CBS", "region": "intl", "lang": "en", "country": "Mỹ",
+      "kind": "Đài truyền hình", "homepage": "https://www.cbsnews.com", "color": "#1a237e",
+      "domains": ["cbsnews.com"],
+      "feeds": [
+        { "url": "https://www.cbsnews.com/latest/rss/world", "section": "world", "every": 75 }
+      ]
+    },
+    {
+      "id": "cnbc", "name": "CNBC", "region": "intl", "lang": "en", "country": "Mỹ",
+      "kind": "Kênh tin kinh tế", "homepage": "https://www.cnbc.com", "color": "#005594",
+      "domains": ["cnbc.com"],
+      "feeds": [
+        { "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html", "section": "world", "every": 90 }
+      ]
+    },
+    {
+      "id": "dw", "name": "Deutsche Welle", "short": "DW", "region": "intl", "lang": "en", "country": "Đức",
+      "kind": "Đài quốc tế", "homepage": "https://www.dw.com", "color": "#0a5ea8",
+      "domains": ["dw.com"],
+      "feeds": [
+        { "url": "https://rss.dw.com/xml/rss-en-all", "section": "world", "every": 75 }
+      ]
+    },
+    {
+      "id": "france24", "name": "France 24", "region": "intl", "lang": "en", "country": "Pháp",
+      "kind": "Kênh tin tức quốc tế", "homepage": "https://www.france24.com/en/", "color": "#00a3e0",
+      "domains": ["france24.com"],
+      "feeds": [
+        { "url": "https://www.france24.com/en/rss", "section": "world", "every": 75 }
+      ]
+    },
+    {
+      "id": "euronews", "name": "Euronews", "region": "intl", "lang": "en", "country": "Châu Âu",
+      "kind": "Kênh tin tức quốc tế", "homepage": "https://www.euronews.com", "color": "#003399",
+      "domains": ["euronews.com"],
+      "feeds": [
+        { "url": "https://www.euronews.com/rss?level=theme&name=news", "section": "world", "every": 75 }
+      ]
+    },
+    {
+      "id": "sky", "name": "Sky News", "short": "Sky", "region": "intl", "lang": "en", "country": "Anh",
+      "kind": "Kênh tin tức", "homepage": "https://news.sky.com", "color": "#c4122f",
+      "domains": ["sky.com"],
+      "feeds": [
+        { "url": "https://feeds.skynews.com/feeds/rss/world.xml", "section": "world", "every": 75 }
+      ]
+    },
+    {
+      "id": "cna", "name": "CNA", "region": "intl", "lang": "en", "country": "Singapore",
+      "kind": "Kênh tin tức châu Á", "homepage": "https://www.channelnewsasia.com", "color": "#e4002b",
+      "domains": ["channelnewsasia.com"],
+      "feeds": [
+        { "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml", "section": "world", "every": 60 }
+      ]
+    },
+    {
+      "id": "straitstimes", "name": "The Straits Times", "short": "Straits Times", "region": "intl", "lang": "en", "country": "Singapore",
+      "kind": "Báo quốc tế", "homepage": "https://www.straitstimes.com", "color": "#1b4f72",
+      "domains": ["straitstimes.com"],
+      "feeds": [
+        { "url": "https://www.straitstimes.com/news/world/rss.xml", "section": "world", "every": 75 }
+      ]
+    },
+    {
+      "id": "abcau", "name": "ABC News (Australia)", "short": "ABC AU", "region": "intl", "lang": "en", "country": "Úc",
+      "kind": "Đài truyền thông công cộng", "homepage": "https://www.abc.net.au/news", "color": "#000000",
+      "domains": ["abc.net.au"],
+      "feeds": [
+        { "url": "https://www.abc.net.au/news/feed/51120/rss.xml", "section": "world", "every": 75 }
+      ]
+    },
+    {
+      "id": "un", "name": "UN News", "region": "intl", "lang": "en", "country": "Liên hợp quốc",
+      "kind": "Kênh tin chính thức của Liên hợp quốc", "homepage": "https://news.un.org/en/", "color": "#009edb",
+      "domains": ["un.org"],
+      "feeds": [
+        { "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml", "section": "world", "every": 180 }
+      ]
+    }
+  ]
+}

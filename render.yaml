@@ -1,0 +1,15 @@
+# Cấu hình cho Render (https://render.com): mở đường link "Deploy to Render" là tự dựng ứng dụng.
+# Gói Free (không cần thẻ), máy chủ đặt tại Singapore - gần Việt Nam nhất.
+services:
+  - type: web
+    name: tin-nhanh
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      # Tự gọi chính mình mỗi 10 phút để gói Free không ngủ (giữ việc quét tin liên tục).
+      # Đổi thành "0" nếu muốn tiết kiệm giờ chạy miễn phí cho dịch vụ khác.
+      - key: KEEP_AWAKE
+        value: "1"
